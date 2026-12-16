@@ -30,13 +30,13 @@ OctoFit Tracker is a three-tier application for a school fitness program. The st
 
 Record your plan here before editing code.
 
-- Presentation tier decision:
-- Logic tier decision:
-- Data tier decision:
-- Activity tracking approach:
-- Team management approach:
-- Leaderboard approach:
-- Workout suggestions approach:
+- Presentation tier decision: Use React route components and the shared `getJson` client; keep loading, empty, success, and error states accessible.
+- Logic tier decision: Keep Express routes thin and place validation and capability behavior in explicit `octofitService` functions.
+- Data tier decision: Use Mongoose schema validation, stable upserted seed fixtures, and MongoDB document relationships.
+- Activity tracking approach: Validate ObjectIds and existing references before creating an activity; compute points from minutes and store the occurrence date.
+- Team management approach: Require a name and mascot, default members to an empty array, and preserve submitted fields and member IDs.
+- Leaderboard approach: Aggregate activity points by team, sort highest first, and assign sequential 1-based ranks.
+- Workout suggestions approach: Match workouts to the user's goal or most recent activity type, explain the match in `reason`, and return 404 for unknown users.
 
 ## Test plan
 
